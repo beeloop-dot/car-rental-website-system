@@ -1,0 +1,628 @@
+:root {
+  --bg: #05070d;
+  --side: #070a11;
+  --card: #0d1118;
+  --line: #1b2130;
+  --tx: #f1f4fb;
+  --mu: #98a1b5;
+  --pri: #2f5bff;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --blue-light: #7da2ff;
+  --glow: rgba(47, 91, 255, .20)
+}
+
+[data-theme=light] {
+  --bg: #f4f6fb;
+  --side: #ffffff;
+  --card: #ffffff;
+  --line: #e3e7ef;
+  --tx: #151a27;
+  --mu: #667089;
+  --glow: rgba(47, 91, 255, .10)
+}
+
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  font-family: Poppins, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx)
+}
+
+.ic {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none
+}
+
+/* ---------- top header ---------- */
+.hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 56px;
+  background: var(--side);
+  border-bottom: 1px solid var(--line)
+}
+
+.brand { display: flex; align-items: center; gap: 16px }
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;      /* clips the image into the circle */
+  flex-shrink: 0;        /* keeps it round when the menu is tight */
+  background: #fff;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* fills the circle without stretching */
+  display: block;
+}
+
+.bt { font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: .3px }
+.bt em { font-style: normal; color: #4d7bff }
+
+.hr { display: flex; align-items: center; gap: 22px }
+
+.tg {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--mu);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer
+}
+
+.tg span { padding: 8px 18px; border-radius: 99px; transition: background .25s, color .25s }
+
+html:not([data-theme=light]) .tg .d,
+[data-theme=light] .tg .l {
+  background: var(--pri);
+  color: #fff;
+  font-weight: 600
+}
+
+.loc { display: flex; align-items: center; gap: 8px; color: var(--mu); font-size: 16px }
+
+.usr { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 17px }
+
+.av {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--pri);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px
+}
+
+/* ---------- layout ---------- */
+.shell { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 99px) }
+
+.side {
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  padding: 34px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: calc(100vh - 99px)
+}
+
+.grp { font-size: 14px; color: var(--mu); margin: 22px 0 12px 16px; font-weight: 500 }
+.grp:first-child { margin-top: 0 }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 99px;
+  color: var(--mu);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 17px;
+  margin-bottom: 4px
+}
+
+.nav:hover { color: var(--tx) }
+.nav.active { background: var(--pri); color: #fff; font-weight: 600 }
+
+.logout {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: 0;
+  color: var(--bad);
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  text-align: left;
+  padding: 14px 20px;
+  cursor: pointer
+}
+
+.main {
+  padding: 44px 48px;
+  min-width: 0;
+  background: radial-gradient(900px 520px at 90% 0%, var(--glow), transparent 65%)
+}
+
+/* ---------- page heading ---------- */
+.mu { color: var(--mu) }
+.sm { font-size: 13px }
+
+.ph {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px
+}
+
+.ph h1 { margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -1.2px }
+.ph p { margin: 10px 0 0; color: var(--mu); font-size: 18px }
+
+h3 { margin: 34px 0 16px; font-size: 24px; letter-spacing: -.4px }
+
+/* ---------- cards ---------- */
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 28px 30px
+}
+
+.card>.mu:first-child { font-size: 17px }
+
+.num { font-size: 42px; font-weight: 700; margin: 14px 0 6px; letter-spacing: -1px }
+
+.tw { overflow: auto; padding: 10px 22px }
+
+table { width: 100%; border-collapse: collapse }
+
+th, td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  white-space: nowrap
+}
+
+th { color: var(--mu); font-weight: 500 }
+tr:last-child td { border: 0 }
+
+.empty { padding: 50px; text-align: center; color: var(--mu); font-size: 17px }
+
+/* ---------- buttons + badges ---------- */
+.btn {
+  background: var(--pri);
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding: 15px 30px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer
+}
+
+.btn.g { background: transparent; border: 1px solid var(--line); color: var(--tx) }
+.btn.d { background: var(--bad) }
+.btn.s { padding: 7px 16px; font-size: 13px }
+
+.bd { padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600 }
+
+.green { background: rgba(34, 197, 94, .15); color: var(--ok) }
+.orange { background: rgba(245, 158, 11, .15); color: var(--warn) }
+.red { background: rgba(239, 68, 68, .15); color: var(--bad) }
+.blue { background: rgba(47, 91, 255, .18); color: #7da2ff }
+.grey { background: var(--line); color: var(--mu) }
+
+/* ---------- modal + forms ---------- */
+.mbg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .65);
+  display: grid;
+  place-items: center;
+  z-index: 9
+}
+
+.modal {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px;
+  width: min(460px, 92vw)
+}
+
+.f { margin-bottom: 14px }
+.f label { display: block; font-size: 13px; color: var(--mu); margin-bottom: 5px }
+
+.f input,
+.f select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit
+}
+
+.row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px }
+
+.bar { height: 10px; background: var(--line); border-radius: 9px; overflow: hidden; margin: 6px 0 14px }
+.bar i { display: block; height: 100%; background: var(--pri) }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pri);
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  z-index: 20
+}
+
+.toast.show { opacity: 1 }
+
+.thumb { width: 70px; height: 42px; object-fit: contain; display: block }
+
+/* ---------- hover + smooth transitions ---------- */
+.nav, .btn, .logout, .card, .bd, .tg, .f input, .f select, tbody tr, .thumb {
+  transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .25s ease, filter .25s ease
+}
+
+.nav:hover { background: rgba(47, 91, 255, .10); transform: translateX(4px) }
+.nav.active:hover { background: var(--pri) }
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(47, 91, 255, .35); filter: brightness(1.08) }
+.btn.g:hover { background: rgba(47, 91, 255, .12); border-color: var(--pri); box-shadow: none }
+.btn.d:hover { box-shadow: 0 8px 20px rgba(239, 68, 68, .35) }
+.btn:active { transform: translateY(0) scale(.97) }
+
+.logout:hover { background: rgba(239, 68, 68, .12); border-radius: 99px; transform: translateX(4px) }
+
+.tg:hover { border-color: var(--pri) }
+
+.grid>.card:hover { transform: translateY(-5px); border-color: var(--pri); box-shadow: 0 14px 30px rgba(0, 0, 0, .28) }
+
+tbody tr:hover { background: rgba(47, 91, 255, .07) }
+tbody tr:hover .thumb { transform: scale(1.18) }
+
+.f input:focus,
+.f select:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 3px rgba(47, 91, 255, .25) }
+
+.swap { animation: swap .35s ease both }
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: none }
+}
+
+.mbg { animation: fade .2s ease both }
+.modal { animation: pop .25s ease both }
+
+@keyframes fade {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(14px) scale(.96) }
+  to { opacity: 1; transform: none }
+}
+
+.bar i { animation: grow .8s cubic-bezier(.2, .8, .2, 1) both }
+
+@keyframes grow {
+  from { width: 0 }
+}
+
+html { scroll-behavior: smooth }
+
+@media(prefers-reduced-motion:reduce) {
+  * { animation: none !important; transition: none !important }
+}
+
+/* ---------- charts ---------- */
+.g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) }
+
+.chart { width: 100%; height: auto; display: block }
+.chart.donut { max-width: 230px; margin: 0 auto }
+
+.gl { stroke: var(--line); stroke-width: 1 }
+.lbl { fill: var(--mu); font-size: 11px }
+.big { fill: var(--tx); font-size: 32px; font-weight: 700 }
+
+.chart rect {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: rise .8s cubic-bezier(.2, .8, .2, 1) both;
+  transition: filter .2s
+}
+
+.chart rect:hover { filter: brightness(1.25) }
+
+@keyframes rise {
+  from { transform: scaleY(0) }
+}
+
+.chart .ln {
+  fill: none;
+  stroke: var(--pri);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1500;
+  animation: draw 1.3s ease both
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1500 }
+  to { stroke-dashoffset: 0 }
+}
+
+.chart .area { fill: rgba(47, 91, 255, .14); stroke: none; animation: fade .9s ease both }
+
+.chart .dot { fill: var(--pri); stroke: var(--card); stroke-width: 2; cursor: pointer; transition: r .2s }
+.chart .dot:hover { r: 7 }
+
+.donut circle { transition: stroke-width .2s; cursor: pointer }
+.donut circle:hover { stroke-width: 32 }
+
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mu);
+  justify-content: center
+}
+
+.leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px }
+
+.rb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding .25s ease
+}
+
+.rb:hover { padding-left: 8px }
+.rb:last-of-type { border: 0 }
+
+
+/* Hamburger button, drawer close button and overlay: only used on tablet/phone */
+.menu-btn, .close-nav, .overlay, .side-top { display: none }
+
+/* Confirmation pop-up (e.g. logout): sits above the phone menu and its dark layer */
+.mbg.confirm { z-index: 50 }
+.mbg.confirm .modal { width: min(380px, 92vw) }
+
+/* =====================================================================
+   TABLET + PHONE VIEW  (keep these blocks at the very end)
+   ===================================================================== */
+
+/* ---------- Tablet and phone (1000px and below) ---------- */
+@media (max-width: 1000px) {
+  .hdr { padding: 14px 22px; flex-wrap: wrap }
+  .loc { display: none }
+
+  .shell { grid-template-columns: 1fr; min-height: 0 }
+
+  /* Hamburger (3 lines) button in the header */
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tx);
+  }
+  .menu-btn:hover { border-color: var(--pri) }
+
+  /* Sidebar becomes a drawer that slides in from the left */
+  .side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 82vw);
+    z-index: 30;
+    flex-direction: column;
+    align-self: auto;
+    min-height: 0;
+    padding: 20px 16px 24px;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    transform: translateX(-100%);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  body.nav-open .side { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, .55) }
+
+  /* "Demo Admin" block + close button at the very top of the menu */
+  .side-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .side-user { display: flex; align-items: center; gap: 12px; min-width: 0 }
+  .side-user .av { width: 44px; height: 44px; font-size: 16px; flex: none }
+  .su-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0 }
+  .su-txt b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .su-txt small { font-size: 12px; color: var(--mu) }
+
+  .close-nav {
+    display: block;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--tx);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Dark layer behind the drawer: tap it to close the menu */
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(0, 0, 0, .6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  body.nav-open .overlay { opacity: 1; pointer-events: auto }
+  body.nav-open { overflow: hidden }
+
+  .nav { padding: 12px 18px; font-size: 16px }
+  .nav:hover { transform: none }
+  .logout { padding: 12px 18px; font-size: 16px }
+  .logout:hover { transform: none }
+
+  .main { padding: 26px 20px }
+  .ph h1 { font-size: 32px }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) }
+}
+
+/* ---------- Phones (600px and below) ---------- */
+@media (max-width: 600px) {
+
+  /* Header: logo on the left, theme switch + avatar on the right */
+  .hdr { padding: 10px 14px; flex-wrap: nowrap; gap: 8px }
+  .brand { gap: 10px }
+  .logo { width: 36px; height: 36px }
+  .bt { font-size: 15px }
+  .hr { gap: 10px }
+  .tg { font-size: 12px; padding: 3px }
+  .tg span { padding: 6px 11px }
+  .usr b { display: none }        /* name is hidden, the avatar circle stays */
+  .av { width: 38px; height: 38px; font-size: 15px }
+
+  .main { padding: 20px 14px 32px }
+
+  /* Page heading: title on top, button underneath if there is no room */
+  .ph { flex-wrap: wrap; margin-bottom: 20px }
+  .ph h1 { font-size: 26px; letter-spacing: -.6px }
+  .ph p { font-size: 14px; margin-top: 6px }
+  h3 { font-size: 19px; margin: 26px 0 12px }
+
+  /* Cards: two small stat cards per row, chart cards full width */
+  .grid { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .g2 { grid-template-columns: minmax(0, 1fr) }
+  .card { padding: 16px 16px; border-radius: 18px }
+  .card>.mu:first-child { font-size: 13px }
+  .num { font-size: 26px; margin: 8px 0 4px }
+  .grid>.card:hover { transform: none }
+
+  /* Tables scroll sideways inside their card */
+  .tw { padding: 4px 10px; -webkit-overflow-scrolling: touch }
+  th, td { padding: 11px 9px; font-size: 12.5px }
+  .thumb { width: 54px; height: 34px }
+  .empty { padding: 32px 12px; font-size: 14px }
+
+  /* Buttons */
+  .btn { padding: 12px 22px; font-size: 14px }
+  .btn.s { padding: 7px 14px; font-size: 12px }
+
+  /* Pop-up forms: never taller than the screen, scroll inside */
+  .modal {
+    width: 94vw;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .f input,
+  .f select { font-size: 16px; padding: 11px 12px }    /* 16px stops iPhone zoom */
+  .row { flex-wrap: wrap }
+  .row .btn { flex: 1 }
+
+  .rb { font-size: 13px }
+  .leg { font-size: 12px; gap: 6px 14px }
+
+  .toast { max-width: 92vw; text-align: center; bottom: 16px; padding: 10px 16px; font-size: 13px }
+}
+
+/* ---------- Small phones: keep the header on one row ---------- */
+@media (max-width: 420px) {
+  .menu-btn { width: 36px; height: 36px; gap: 4px }
+  .menu-btn span { width: 17px }
+  .brand { gap: 8px }
+  .bt { font-size: 13px }
+  .tg { font-size: 11px }
+  .tg span { padding: 5px 8px }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+  .bt { font-size: 13px }
+  .tg span { padding: 6px 8px }
+  .grid { grid-template-columns: minmax(0, 1fr) }
+}

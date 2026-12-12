@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Car Rental in Cebu</title>
+  <meta name="description" content="Log in to your Cebu Drive account as a customer, staff member or administrator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="home login-page">
+  <main class="auth-wrap">
+    
+    <div class="drift-bg" aria-hidden="true">
+      <span class="drift-photo"></span>
+      <video class="drift-video" autoplay muted loop playsinline preload="auto" poster="images/login-drift.jpg">
+        <source src="video/login-drift.webm" type="video/webm">
+        <source src="login_drift.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <section class="auth-panel">
+      <div class="auth-card glass-card">
+        <a class="exit-btn" href="index.html" aria-label="Close and go back to the home page">&times;</a>
+        <h2>LOG IN</h2>
+        <p class="lead">Enter your details below.</p>
+
+        <div class="signed-in" id="signedIn" hidden>
+          <p>You are already logged in.</p>
+          <span class="who"><span id="signedName"></span> &middot; <span id="signedRole"></span></span>
+          <a class="btn block" href="index.html">Continue to home</a>
+          <button class="btn outline block" type="button" id="logoutBtn">Log out</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err-email">
+            <p class="err" id="err-email" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Your password" aria-describedby="err-password">
+              <button type="button" class="pw-toggle" data-toggle="password" aria-label="Show or hide password" aria-pressed="false">Show</button>
+            </div>
+            <p class="err" id="err-password" role="alert"></p>
+          </div>
+          <div class="row"><label class="check"><input type="checkbox" name="remember"> Keep me logged in</label></div>
+          <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+          <button class="btn block" type="submit" id="loginBtn">Log in</button>
+        </form>
+
+        <p class="switch" id="loginSwitch">New to Rent Ride? <a href="signup.html">Create an account</a></p>
+
+        <div class="demo-box" id="demoBox">
+          <p>Demo accounts &middot; tap to fill the form</p>
+          <div>
+            <button type="button" class="mini" data-demo="customer">Customer</button>
+            <button type="button" class="mini" data-demo="staff">Staff</button>
+            <button type="button" class="mini" data-demo="administrator">Administrator</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

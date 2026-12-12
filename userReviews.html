@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reviews.css">
+  <link rel="stylesheet" href="cars.css">
+
+
+</head>
+
+<body class="reviews-page aura-bg">
+
+  <header class="topbar">
+    <a class="brand" href="userHome.html">
+      <span class="brand-mark">
+        <img src="logo.png" alt="Rent Ride logo">
+      </span>
+      <span class="brand-name">RENT<br><span>RIDE</span></span>
+    </a>
+
+    <nav class="menu">
+      <a href="userHome.html">Home</a>
+      <a href="userCars.html">Vehicles</a>
+      <a href="userReviews.html" class="active" aria-current="page">Reviews</a>
+      <a href="userFaq.html">FAQ</a>
+      <a href="userAbout.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Read reviews, ride with confidence</h1>
+
+    <section class="summary" aria-label="Rating summary">
+      <div class="score" id="avg">4.3</div>
+      <div class="stars" id="avgStars"></div>
+      <div class="count" id="count">50 ratings</div>
+    </section>
+
+    <h2>Add a review</h2>
+    <form id="form" novalidate>
+      <span class="lab" id="rl">Add your rating</span>
+      <div class="pick" id="pick" role="radiogroup" aria-labelledby="rl"></div>
+
+      <label for="name">Name</label>
+      <input id="name" autocomplete="name" maxlength="40">
+
+      <label for="text">Write review</label>
+      <textarea id="text" placeholder="Write here..." maxlength="600"></textarea>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="submit" type="submit">Submit</button>
+    </form>
+
+    <h2>Other reviews</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter by rating"></div>
+    <div id="list"></div>
+    <button type="button" class="chip more" id="more" hidden>Show more</button>
+  </main>
+
+  <hr>
+  <section class="contact-strip" id="contact">
+    <br>
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p><b>Address:</b><span> Near CTU Main Campus, Cebu City</span></p>
+      <p><b>Phone:</b><span> +63 967 147 9795</span></p>
+      <p><b>Email:</b><span> indaejanellebaterbonia@gmail.com</span></p>
+      <p><b>Hours:</b><span> Daily, 7:00 AM to 9:00 PM</span></p>
+    </div>
+    <hr>
+    <a class="btn" href="contact.html">Send us a message</a>
+  </section>
+
+  <script src="reviews.js"></script>
+  <script src="auth.js"></script>
+  <script src="user-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,473 @@
+/* Staff dashboard extras. Load this AFTER admin.css. */
+
+.role-pill {
+    margin-left: 4px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--pri);
+    color: #7da2ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .4px
+}
+
+.ph {
+    flex-wrap: wrap
+}
+
+/* Toolbar (search + filter) */
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px
+}
+
+.tools input,
+.tools select {
+    padding: 12px 18px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--tx);
+    font: inherit;
+    font-size: 14px;
+    min-width: 180px
+}
+
+.tools input {
+    flex: 1;
+    max-width: 420px
+}
+
+.tools input:focus,
+.tools select:focus {
+    outline: none;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px rgba(47, 91, 255, .25)
+}
+
+/* Table actions */
+.acts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 140px
+}
+
+td .btn.s {
+    white-space: nowrap
+}
+
+.sel-s {
+    padding: 6px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--tx);
+    font: inherit;
+    font-size: 13px
+}
+
+.thumb.none {
+    display: grid;
+    place-items: center;
+    color: var(--mu);
+    font-size: 11px;
+    border: 1px dashed var(--line);
+    border-radius: 8px
+}
+
+.tw table td .mu {
+    font-size: 13px
+}
+
+/* Forms */
+.f textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--tx);
+    font: inherit;
+    resize: vertical
+}
+
+.f textarea:focus {
+    outline: none;
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px rgba(47, 91, 255, .25)
+}
+
+.f input[type=file] {
+    padding: 9px 12px
+}
+
+.ferr {
+    color: var(--bad);
+    font-size: 13px;
+    min-height: 18px;
+    margin: 4px 0 0
+}
+
+.pf {
+    max-width: 520px
+}
+
+.pf .msg {
+    font-size: 13px;
+    min-height: 18px;
+    margin: 4px 0 10px
+}
+
+.msg.ok {
+    color: var(--ok)
+}
+
+.msg.no {
+    color: var(--bad)
+}
+
+/* Modal */
+.modal {
+    max-height: 90vh;
+    overflow: auto
+}
+
+.modal.wide {
+    width: min(760px, 94vw)
+}
+
+.modal h3 {
+    margin: 0 0 16px;
+    font-size: 22px
+}
+
+/* Detail view (key/value + notes) */
+.kv {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 8px 14px;
+    font-size: 14px;
+    margin-bottom: 6px
+}
+
+.kv span:nth-child(odd) {
+    color: var(--mu)
+}
+
+.note {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px
+}
+
+.note:last-child {
+    border: 0
+}
+
+.note small {
+    color: var(--mu);
+    display: block;
+    margin-top: 2px
+}
+
+.sec {
+    margin: 22px 0 10px;
+    font-size: 17px;
+    font-weight: 600
+}
+
+/* Notifications */
+.ntf {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.ntf:last-child {
+    border: 0
+}
+
+.ntf .bd {
+    flex: none;
+    margin-top: 2px
+}
+
+.ntf small {
+    color: var(--mu);
+    display: block
+}
+
+/* Reports */
+.rep-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 22px
+}
+
+.rep-bar select,
+.rep-bar input {
+    padding: 11px 16px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--tx);
+    font: inherit;
+    font-size: 14px
+}
+
+.card h2 {
+    margin: 0 0 16px;
+    font-size: 20px
+}
+
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 700px) {
+    .tools input {
+        max-width: none;
+        flex: 1 1 100%
+    }
+
+    .tools select {
+        flex: 1 1 140px
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+    .role-pill {
+        padding: 3px 9px;
+        font-size: 10px;
+        margin-left: 0
+    }
+
+    .tools {
+        gap: 8px;
+        margin-bottom: 14px
+    }
+
+    .tools input,
+    .tools select {
+        min-width: 0;
+        padding: 11px 14px;
+        font-size: 16px
+    }
+
+    /* 16px stops iPhone zoom */
+
+    .acts {
+        min-width: 0
+    }
+
+    /* Detail pop-up: label above value instead of side by side */
+    .kv {
+        grid-template-columns: 1fr;
+        gap: 2px 0
+    }
+
+    .kv span:nth-child(even) {
+        margin-bottom: 8px
+    }
+
+    .modal.wide {
+        width: 94vw
+    }
+
+    .modal h3 {
+        font-size: 19px;
+        margin-bottom: 12px
+    }
+
+    .f textarea {
+        font-size: 16px;
+        padding: 11px 12px
+    }
+
+    .rep-bar {
+        gap: 8px;
+        margin-bottom: 16px
+    }
+
+    .rep-bar select,
+    .rep-bar input {
+        flex: 1 1 140px;
+        min-width: 0;
+        padding: 10px 14px;
+        font-size: 16px
+    }
+
+    .card h2 {
+        font-size: 17px;
+        margin-bottom: 12px
+    }
+
+    .ntf {
+        gap: 10px;
+        padding: 12px 0
+    }
+
+    .pf {
+        max-width: none
+    }
+}
+
+/* Small phones: the "Staff" tag is shown in the menu instead */
+@media (max-width: 420px) {
+    .role-pill {
+        display: none
+    }
+}
+
+
+/* ---------- Tables that fit the screen (Car Management): no sideways scrolling ---------- */
+.shell,
+.main,
+#content {
+    min-width: 0;
+    max-width: 100%
+}
+
+.main {
+    overflow-x: hidden
+}
+
+.card.tw.fit,
+.tw.fit {
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 12px;
+    max-width: 100%
+}
+
+/* hide the scroll bar completely (Chrome, Edge, Safari) */
+.tw.fit::-webkit-scrollbar {
+    display: none !important;
+    height: 0 !important
+}
+
+table.fit {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    table-layout: fixed
+}
+
+table.fit th,
+table.fit td {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    padding: 10px 6px;
+    font-size: 12.5px;
+    vertical-align: middle
+}
+
+/* column widths (image, car, type, seats, fuel, trans, bags, plate, rate, status) */
+table.fit th:nth-child(1) { width: 78px }
+table.fit th:nth-child(3) { width: 8% }
+table.fit th:nth-child(4) { width: 6% }
+table.fit th:nth-child(5) { width: 8% }
+table.fit th:nth-child(6) { width: 9% }
+table.fit th:nth-child(7) { width: 6% }
+table.fit th:nth-child(8) { width: 9% }
+table.fit th:nth-child(9) { width: 11% }
+table.fit th:nth-child(10) { width: 10% }
+
+table.fit .thumb {
+    width: 64px;
+    height: 40px
+}
+
+/* Smaller laptop, tablet and phone: every car becomes its own small card */
+@media (max-width: 1100px) {
+    .tw.fit {
+        background: transparent;
+        border: 0;
+        padding: 0
+    }
+
+    table.fit,
+    table.fit tbody {
+        display: block;
+        width: 100%
+    }
+
+    table.fit thead {
+        display: none
+    }
+
+    table.fit tr {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px 14px;
+        margin-bottom: 12px;
+        padding: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px
+    }
+
+    table.fit th:nth-child(n) {
+        width: auto
+    }
+
+    table.fit td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        font-size: 13px
+    }
+
+    /* small grey label above each value */
+    table.fit td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 11px;
+        color: var(--mu)
+    }
+
+    table.fit td.c-img,
+    table.fit td.c-name {
+        grid-column: 1 / -1
+    }
+
+    table.fit td.c-img::before,
+    table.fit td.c-name::before {
+        display: none
+    }
+
+    table.fit td.c-name {
+        font-size: 15px
+    }
+
+    table.fit td.c-name .mu {
+        margin-top: 2px
+    }
+
+    table.fit .thumb {
+        width: 120px;
+        height: 70px
+    }
+
+    table.fit tr:hover .thumb {
+        transform: none
+    }
+}
+
+@media (max-width: 600px) {
+    table.fit tr {
+        grid-template-columns: 1fr 1fr
+    }
+}

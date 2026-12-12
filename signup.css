@@ -1,0 +1,524 @@
+:root {
+  --text: #f4f6fa;
+  --muted: #aab2c0;
+  --accent: #a5b4fc;      /* "Show" button color */
+  --danger: #ff7b7b;
+  --radius-modal: 34px;
+  --radius-input: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: #07090d;
+}
+
+/* Dark page with a blurred teal glow, like the car background.
+   To use your car photo, add: background-image: url("car.jpg"); background-size: cover; */
+.backdrop {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse 60% 35% at 15% 45%, rgba(14, 116, 144, 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 55%, rgba(10, 80, 110, 0.45), transparent 70%),
+    linear-gradient(180deg, #0b0f15 0%, #06080c 100%);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 44px 42px 36px;
+  border-radius: var(--radius-modal);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(20, 110, 140, 0.28), transparent 65%),
+    linear-gradient(160deg, rgba(42, 46, 54, 0.92) 0%, rgba(14, 16, 20, 0.95) 55%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.close:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.sub {
+  text-align: center;
+  color: #d3d9e3;
+  font-size: 1.05rem;
+  margin: 12px 0 26px;
+}
+
+.field { margin-bottom: 20px; }
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"] {
+  width: 100%;
+  height: 58px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-input);
+  outline: none;
+  color-scheme: dark;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder { color: rgba(170, 178, 192, 0.65); }
+
+input:focus {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 4px rgba(120, 170, 255, 0.12);
+}
+
+.field.invalid input,
+.field.invalid .upload { border-color: var(--danger); }
+
+.error {
+  display: block;
+  margin-top: 6px;
+  padding-left: 6px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+/* Password + Show button */
+.pw { position: relative; }
+.pw input { padding-right: 84px; }
+.toggle {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.toggle:hover { color: #c7d2fe; }
+
+.strength {
+  height: 5px;
+  margin: 12px 4px 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.strength span { display: block; height: 100%; width: 0; transition: width 0.25s, background 0.25s; }
+.hint { margin: 6px 0 0 6px; font-size: 0.8rem; color: var(--muted); }
+
+/* Photo upload */
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-input);
+  transition: background 0.2s, border-color 0.2s;
+}
+.upload:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.4); }
+.plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  border-radius: 50%;
+  background: rgba(165, 180, 252, 0.08);
+  transition: transform 0.2s, background 0.2s;
+}
+.upload:hover .plus { transform: scale(1.1); background: rgba(165, 180, 252, 0.18); }
+.upload img { max-width: 100%; max-height: 170px; border-radius: 12px; }
+
+/* Submit */
+.submit {
+  width: 100%;
+  height: 58px;
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0e8aa8, #2f6bff);
+  border: none;
+  border-radius: var(--radius-input);
+  box-shadow: 0 10px 28px rgba(30, 110, 220, 0.35);
+  transition: transform 0.15s, filter 0.2s;
+}
+.submit:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+.alt { margin-top: 20px; text-align: center; font-size: 0.92rem; color: var(--muted); }
+.alt a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.alt a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .modal { padding: 40px 22px 28px; border-radius: 28px; }
+  h1 { font-size: 1.8rem; }
+  input[type="text"], input[type="email"], input[type="password"], input[type="date"] { height: 54px; font-size: 1rem; }
+}
+
+.plus[hidden] { display: none; }
+
+/* ---------- Step indicator ---------- */
+.stepper {
+  display: flex;
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 18px 8px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+}
+
+.step-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+/* connector line to the previous step */
+.step-item:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: calc(-50% + 22px);
+  width: calc(100% - 44px);
+  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+}
+.step-item.done::before,
+.step-item.active::before { border-top-style: solid; border-top-color: #4f7dff; }
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.step-item.done .dot {
+  color: #fff;
+  background: #3b5fc4;
+  border-color: #3b5fc4;
+}
+.step-item.active .dot {
+  color: #fff;
+  background: #3f74ff;
+  border-color: #3f74ff;
+  box-shadow: 0 0 0 5px rgba(63, 116, 255, 0.25);
+}
+
+.step-label { font-size: 0.78rem; font-weight: 500; color: var(--muted); transition: color 0.25s; }
+.step-item.active .step-label { color: #fff; font-weight: 600; }
+.step-item.done .step-label { color: #c5cfe3; }
+
+/* ---------- Step sections ---------- */
+.step-section { display: none; }
+.step-section.active { display: block; animation: stepIn 0.3s ease; }
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Previous / Next buttons ---------- */
+.actions { display: flex; gap: 14px; margin-top: 8px; }
+
+.btn {
+  flex: 1;
+  height: 54px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s, background 0.2s;
+}
+.btn[hidden] { display: none; }
+.btn:hover { transform: translateY(-1px); }
+
+.btn-prev {
+  color: #8fb0ff;
+  background: transparent;
+  border: 2px solid #4f7dff;
+}
+.btn-prev:hover { background: rgba(79, 125, 255, 0.12); }
+
+.btn-next {
+  color: #fff;
+  border: none;
+  background: linear-gradient(135deg, #3f74ff, #2f5fe0);
+  box-shadow: 0 10px 28px rgba(47, 95, 224, 0.4);
+}
+.btn-next:hover { filter: brightness(1.1); }
+
+@media (max-width: 560px) {
+  .step-label { font-size: 0.68rem; }
+  .step-item:not(:first-child)::before { left: calc(-50% + 20px); width: calc(100% - 40px); }
+}
+
+/* ================= Compact sizing (no scrolling) ================= */
+:root { --radius-modal: 28px; --radius-input: 16px; }
+
+.backdrop { padding: 12px; }
+
+.modal {
+  max-width: 560px;
+  max-height: calc(100vh - 24px);
+  padding: 26px 34px 22px;
+}
+
+.close { top: 14px; right: 14px; width: 38px; height: 38px; font-size: 1.4rem; }
+
+h1 { font-size: 1.7rem; }
+.sub { margin: 4px 0 14px; font-size: 0.92rem; }
+
+.stepper { margin: 0 0 16px; padding: 12px 6px 10px; border-radius: 18px; }
+.step-item { gap: 6px; }
+.dot { width: 28px; height: 28px; font-size: 0.78rem; }
+.step-item:not(:first-child)::before { top: 13px; left: calc(-50% + 20px); width: calc(100% - 40px); }
+.step-label { font-size: 0.72rem; }
+
+.field { margin-bottom: 13px; }
+label { margin-bottom: 6px; font-size: 0.74rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"] {
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-input);
+  outline: none;
+  color-scheme: dark;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+input[type="tel"]:focus {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 4px rgba(120, 170, 255, 0.12);
+}
+.field.invalid input[type="tel"] { border-color: var(--danger); }
+
+.pw input { padding-right: 76px; }
+.toggle { right: 18px; font-size: 0.9rem; }
+
+.error { margin-top: 4px; font-size: 0.74rem; }
+.strength { margin: 8px 4px 0; }
+.hint { margin: 4px 0 0 4px; font-size: 0.74rem; }
+
+.upload { min-height: 92px; gap: 6px; padding: 10px; font-size: 0.88rem; }
+.plus { width: 38px; height: 38px; font-size: 1.6rem; }
+.upload img { max-height: 110px; }
+
+.actions { margin-top: 4px; }
+.btn { height: 46px; font-size: 0.95rem; }
+
+.alt { margin-top: 14px; font-size: 0.85rem; }
+
+/* short screens (small laptops): tighten a bit more */
+@media (max-height: 720px) {
+  .modal { padding: 18px 30px 14px; }
+  h1 { font-size: 1.5rem; }
+  .sub { margin: 2px 0 10px; }
+  .stepper { margin-bottom: 12px; padding: 9px 6px 8px; }
+  .field { margin-bottom: 9px; }
+  label { margin-bottom: 4px; }
+  input[type="text"], input[type="email"], input[type="tel"],
+  input[type="password"], input[type="date"] { height: 42px; }
+  .upload { min-height: 80px; }
+  .btn { height: 42px; }
+  .alt { margin-top: 10px; }
+}
+
+@media (max-width: 560px) {
+  .modal { padding: 24px 18px 18px; }
+}
+
+
+/* =====================================================================
+   CELLPHONE SIZE + STYLE (screens 560px wide or less)
+   Keep this block at the very end so it overrides the rules above.
+   ===================================================================== */
+@media (max-width: 560px) {
+
+  /* dvh = real visible height on phones (ignores the browser address bar) */
+  body,
+  .backdrop {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .backdrop { padding: 8px; }
+
+  /* The card fills the screen width */
+  .modal {
+    max-width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 20px 16px 16px;
+    border-radius: 22px;
+    backdrop-filter: blur(14px);              /* lighter blur = smoother on phones */
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Close button stays small; title keeps clear of it */
+  .close { top: 10px; right: 10px; width: 34px; height: 34px; font-size: 1.2rem; }
+  h1 { font-size: 1.35rem; padding: 0 38px; }
+  .sub { margin: 2px 0 10px; font-size: 0.8rem; }
+
+  /* Step indicator */
+  .stepper { margin: 0 0 10px; padding: 8px 2px 6px; border-radius: 14px; }
+  .step-item { gap: 4px; }
+  .dot { width: 26px; height: 26px; font-size: 0.72rem; }
+  .step-item.active .dot { box-shadow: 0 0 0 4px rgba(63, 116, 255, 0.25); }
+  .step-item:not(:first-child)::before {
+    top: 12px;
+    left: calc(-50% + 18px);
+    width: calc(100% - 36px);
+  }
+  .step-label { font-size: 0.64rem; }
+
+  /* Fields */
+  .field { margin-bottom: 8px; }
+  label { margin-bottom: 4px; font-size: 0.68rem; letter-spacing: 0.06em; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="date"] {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 16px;            /* 16px stops iPhones from zooming in when typing */
+    border-radius: 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pw input { padding-right: 64px; }
+  .toggle { right: 14px; font-size: 0.85rem; }
+
+  .error { margin-top: 3px; font-size: 0.68rem; }
+  .strength { margin: 6px 4px 0; }
+  .hint { margin: 3px 0 0 4px; font-size: 0.68rem; }
+
+  /* License photo upload */
+  .upload { min-height: 72px; gap: 4px; padding: 8px; font-size: 0.8rem; border-radius: 14px; }
+  .plus { width: 32px; height: 32px; font-size: 1.4rem; }
+  .upload img { max-height: 80px; }
+
+  /* Buttons: easy to tap, Next is a bit wider than Previous */
+  .actions { gap: 10px; margin-top: 4px; }
+  .btn { height: 44px; font-size: 0.9rem; }
+  .btn-next { flex: 1.4; }
+
+  .alt { margin-top: 10px; font-size: 0.8rem; }
+}
+
+/* Very short phones (small or landscape screens): squeeze a little more */
+@media (max-width: 560px) and (max-height: 650px) {
+  .modal { padding: 14px 14px 12px; }
+  h1 { font-size: 1.2rem; }
+  .sub { display: none; }
+  .stepper { margin-bottom: 8px; }
+  .field { margin-bottom: 6px; }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="date"] { height: 38px; }
+  .btn { height: 40px; }
+}

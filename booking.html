@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="receipt.css">
+</head>
+<body>
+<main>
+    <h1>Booking Form</h1>
+
+    <p class="draft-note" id="draft-note" role="status" hidden></p>
+
+    <ol class="stepper" id="stepper" aria-label="Booking progress">
+        <li class="step-item active"><span class="dot">1</span><span class="step-label">Customer</span></li>
+        <li class="step-item"><span class="dot">2</span><span class="step-label">Rental</span></li>
+        <li class="step-item"><span class="dot">3</span><span class="step-label">Payment</span></li>
+        <li class="step-item"><span class="dot">4</span><span class="step-label">Total Payment</span></li>
+    </ol>
+
+    <form action="#" method="post" id="booking" enctype="multipart/form-data">
+
+        <!-- Step 1 -->
+        <fieldset class="card active" id="step1">
+            <legend>Personal Details</legend>
+
+            <div class="field">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="field">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" required>
+                <p class="error" id="age-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="need-driver">Do you need a driver?</label>
+                <select id="need-driver" name="need-driver" required>
+                    <option value="">--Please select an option--</option>
+                    <option value="no">No, I will drive myself</option>
+                    <option value="yes">Yes, I need a driver</option>
+                </select>
+            </div>
+
+            <div class="field" id="driver-rate-field">
+                <label for="driver-rate">Driver Rate per Day: </label>
+                <input type="number" id="driver-rate" name="driver-rate" value="1500" readonly>
+            </div>
+
+            <div class="field" id="license-field">
+                <label for="license">Driver's License Number:</label>
+                <input type="text" id="license" name="license" required>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="primary" id="next">Continue</button>
+            </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="card" id="step2">
+            <legend>Booking Details</legend>
+
+            <div class="field">
+                <label for="security-deposit">Security Deposit:</label>
+                <input type="number" id="security-deposit" name="security-deposit" value="5000" readonly>
+            </div>
+
+            <div class="field">
+                <label for="pickup-date">Pick-up Date:</label>
+                <input type="date" id="pickup-date" name="pickup-date" required>
+            </div>
+
+            <div class="field">
+                <label for="pickup-time">Pick-up Time (8:00 AM to 5:00 PM):</label>
+                <input type="time" id="pickup-time" name="pickup-time" required>
+                <p class="error" id="pickup-time-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+                <label for="return-date">Return Date:</label>
+                <input type="date" id="return-date" name="return-date" required>
+            </div>
+
+            <div class="field">
+                <label for="location">Location:</label>
+                <select id="location" name="location" required>
+                    <option value="">-- Select a location --</option>
+                    <option value="cebu-city">Cebu City</option>
+                    <option value="mactan-airport">Mactan-Cebu Airport</option>
+                    <option value="mandaue">Mandaue</option>
+                    <option value="lapu-lapu">Lapu-Lapu</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="car-name">Car:</label>
+                <input type="text" id="car-name" name="car-name" readonly>
+                <input type="hidden" id="car" name="car">
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="back-2">Back</button>
+                <button type="button" class="primary" id="next-2">Continue</button>
+            </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="card" id="step3">
+            <legend>Payment Information</legend>
+
+            <div class="field">
+                <span class="label-text">Payment Mode</span>
+                <div class="choice-grid two" role="radiogroup" aria-label="Payment Mode">
+                    <div class="choice">
+                        <input type="radio" id="mode-ewallet" name="payment-mode" value="ewallet" required>
+                        <label class="tile" for="mode-ewallet">
+                            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                            E-wallet
+                        </label>
+                    </div>
+                    <div class="choice">
+                        <input type="radio" id="mode-card" name="payment-mode" value="card">
+                        <label class="tile" for="mode-card">
+                            <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                            Card
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shown only for E-wallet: one QR code, no need to pick GCash / Maya / GoTyme -->
+            <div id="ewallet-section" hidden>
+                <div class="field qr-box" id="ewallet-qr">
+                    <p class="qr-title">Scan to pay with your e-wallet</p>
+                    <img src="e-wallet/qrcode.jpg" alt="E-wallet QR code">
+                </div>
+            </div>
+
+            <!-- Shown only for Card -->
+            <div id="card-section" hidden>
+                <div class="field">
+                    <label for="card-number">Card number</label>
+                    <div class="input-icons">
+                        <input type="text" id="card-number" inputmode="numeric" autocomplete="cc-number"
+                            placeholder="1234 5678 9012 3456" maxlength="19"
+                            pattern="[0-9 ]{15,19}" title="Enter a valid card number" required>
+                        <div class="card-brands" aria-label="Accepted cards">
+                            <img src="logo/VISA.png" alt="Visa">
+                            <img src="logo/mastercard.jpg" alt="Mastercard">
+                            <img src="logo/American-Express.png" alt="American Express">
+                            <img src="logo/bdo.jpg" alt="BDO">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label for="card-expiry">Expiration date</label>
+                        <input type="text" id="card-expiry" inputmode="numeric" autocomplete="cc-exp"
+                            placeholder="MM/YY" maxlength="5"
+                            pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Use the format MM/YY" required>
+                    </div>
+                    <div class="field">
+                        <label for="card-cvc">Security code</label>
+                        <input type="text" id="card-cvc" inputmode="numeric" autocomplete="cc-csc"
+                            placeholder="123" maxlength="4"
+                            pattern="[0-9]{3,4}" title="3 or 4 digits" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <span class="label-text">Payment Type</span>
+                <div class="choice-grid two" role="radiogroup" aria-label="Payment Type">
+                    <div class="choice">
+                        <input type="radio" id="type-full" name="payment-type" value="full-payment" required>
+                        <label class="tile" for="type-full">Full Payment</label>
+                    </div>
+                    <div class="choice">
+                        <input type="radio" id="type-down" name="payment-type" value="down-payment">
+                        <label class="tile" for="type-down">Down Payment</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="back-3">Back</button>
+                <button type="button" class="primary" id="next-3">Continue</button>
+            </div>
+        </fieldset>
+
+        <!-- Step 4: display the total payment -->
+        <fieldset class="card" id="step4">
+            <legend>Total Payment</legend>
+
+            <div class="summary">
+                <div class="summary-row"><span>Car</span><span id="summary-car"></span></div>
+                <div class="summary-row"><span>Price per day</span><span id="summary-price"></span></div>
+                <div class="summary-row"><span>Number of days</span><span id="summary-days"></span></div>
+                <div class="summary-row" id="driver-row" hidden><span>Driver fee</span><span id="summary-driver"></span></div>
+                <div class="summary-row"><span>Rental fee</span><span id="summary-rental"></span></div>
+                <div class="summary-row"><span>Security deposit</span><span id="summary-deposit"></span></div>
+                <div class="summary-row"><span>Total amount</span><span id="summary-total"></span></div>
+                <div class="summary-row" id="down-row" hidden><span id="summary-down-label">Down payment</span><span id="summary-down"></span></div>
+                <div class="summary-row" id="balance-row" hidden><span>Remaining balance</span><span id="summary-balance"></span></div>
+                <div class="summary-row"><span>Payment mode</span><span id="summary-mode"></span></div>
+                <div class="summary-row summary-total"><span>Amount to pay now</span><span id="summary-pay"></span></div>
+            </div>
+
+            <div class="field" id="proof-field">
+                <span class="label-text">Proof of Payment:</span>
+                <label class="upload-btn" for="proof">
+                    <input type="file" id="proof" name="proof" accept="image/*,.pdf" required>
+                    <span id="proof-text">Upload proof of payment</span>
+                </label>
+                <p class="error" id="proof-error" role="alert"></p>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="back-4">Back</button>
+                <button type="submit" class="primary">Book now</button>
+            </div>
+            <p class="draft-hint">Not ready to pay yet? Save this booking as a draft and finish it later.</p>
+            <button type="button" class="draft-btn" data-save-draft><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save as draft</button>
+        </fieldset>
+
+    </form>
+</main>
+
+<script src="auth.js"></script>
+<script src="availability.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>

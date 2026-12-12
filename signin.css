@@ -1,0 +1,143 @@
+/* Log in popup: glass card */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(10, 14, 22, 0.3);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px); /* blurs the page behind */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Your glass-card style, sized for the form */
+.modal-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem 1.75rem 1.5rem;
+    background: rgba(179, 190, 227, 0.58);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(17.7px);
+    -webkit-backdrop-filter: blur(17.7px);
+    border: 1px solid rgba(179, 190, 227, 0.59);
+    position: relative;
+    overflow: hidden;
+    color: #14181f;
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.open .modal-box {
+    transform: none;
+}
+
+/* Fallback if the browser can't blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .modal-box {
+        background: rgba(214, 220, 240, 0.97);
+    }
+}
+
+.modal-box h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+}
+
+.modal-sub {
+    margin: 0 0 1.25rem;
+    color: rgba(20, 24, 31, 0.7);
+    font-size: 0.9rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.9rem;
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(20, 24, 31, 0.7);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.login-form label {
+    display: block;
+    margin: 0.9rem 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.35);
+    color: #14181f;
+    font: inherit;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.login-form input::placeholder {
+    color: rgba(20, 24, 31, 0.5);
+}
+
+.login-form input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.6);
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.35);
+}
+
+.modal-submit {
+    width: 100%;
+    margin-top: 1.4rem;
+    cursor: pointer;
+    }
+
+.modal-foot {
+    margin: 1rem 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(20, 24, 31, 0.7);
+}
+
+.modal-foot a {
+    color: #14181f;
+    font-weight: 600;
+}
+
+/* Stop the page behind from scrolling while the popup is open */
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-box {
+        transition: none;
+    }
+}

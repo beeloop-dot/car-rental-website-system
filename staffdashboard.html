@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent Ride | Staff Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="staff.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">
+    <!-- 3-line menu button (phones and tablets only) -->
+    <button class="menu-btn" id="menuBtn" type="button"
+            aria-label="Open menu" aria-expanded="false" aria-controls="sideNav">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="logo">
+      <img src="logo.png" alt="Rent Ride logo">
+    </span>
+    <span class="bt">RENT<br><em>RIDE</em></span>
+    <span class="role-pill">Staff</span>
+  </div>
+  <div class="hr">
+    <button class="tg" type="button" data-act="theme" aria-label="Switch light or dark mode">
+      <span class="l">Light mode</span><span class="d">Dark</span>
+    </button>
+    <span class="loc">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Cebu City
+    </span>
+    <span class="usr"><span class="av" id="av">S</span><b id="who"></b></span>
+  </div>
+</header>
+
+<!-- Dark layer behind the menu on phones -->
+<div class="overlay" id="overlay"></div>
+
+<div class="shell">
+  <aside class="side" id="sideNav">
+    <!-- Shown only inside the phone menu -->
+    <div class="side-top">
+      <div class="side-user">
+        <span class="av" id="sideAv">D</span>
+        <span class="su-txt"><b id="sideWho">Demo Staff</b><small>Staff</small></span>
+      </div>
+      <button class="close-nav" id="closeNav" type="button" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="grp">Main menu</div>
+    <a class="nav" href="#dashboard">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      Dashboard</a>
+    <a class="nav" href="#cars">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 17h18M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+      Car Management</a>
+    <a class="nav" href="#bookings">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Booking Management</a>
+    <a class="nav" href="#returns">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
+      Returns</a>
+    <a class="nav" href="#customers">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Customer Management</a>
+
+    <div class="grp">Business</div>
+    <a class="nav" href="#payments">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 11h18"/></svg>
+      Payment Management</a>
+
+    <div class="grp">Support</div>
+    <a class="nav" href="#messages">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      Messages / Inquiries</a>
+    <a class="nav" href="#profile">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      My Profile</a>
+
+    <button class="logout" id="logoutBtn" type="button">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Logout</button>
+  </aside>
+
+  <main class="main">
+    <div id="content"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="auth.js"></script>
+<script src="staffdashboard.js"></script>
+<script>
+  // first letter of the signed-in name goes in the avatar circle
+  (function () {
+    var n = (document.getElementById('who').textContent || 'S').trim();
+    document.getElementById('av').textContent = n.charAt(0).toUpperCase() || 'S';
+  })();
+
+  // name shown at the top of the phone menu (uses the signed-in name if there is one)
+  (function () {
+    var n = (document.getElementById('who').textContent || '').trim();
+    if (n) {
+      document.getElementById('sideWho').textContent = n;
+      document.getElementById('sideAv').textContent = n.charAt(0).toUpperCase();
+    }
+  })();
+
+  // open / close the menu on phones and tablets (3-line button)
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    function setOpen(open) {
+      document.body.classList.toggle('nav-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function () {
+      setOpen(!document.body.classList.contains('nav-open'));
+    });
+    document.getElementById('closeNav').addEventListener('click', function () { setOpen(false); });
+    document.getElementById('overlay').addEventListener('click', function () { setOpen(false); });
+    // close after choosing a page
+    document.querySelectorAll('.side .nav').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1000) setOpen(false); });
+  })();
+
+  // "Are you sure you want to log out?" pop-up
+  (function () {
+    var confirmed = false;
+
+    function ask() {
+      document.body.classList.remove('nav-open');
+      var bg = document.createElement('div');
+      bg.className = 'mbg confirm';
+      bg.innerHTML =
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="lgTitle" style="text-align:center">' +
+          '<h3 id="lgTitle" style="margin:0 0 8px">Log out?</h3>' +
+          '<p class="mu" style="margin:0">Are you sure you want to log out?</p>' +
+          '<div class="row" style="justify-content:center;margin-top:22px">' +
+            '<button type="button" class="btn g" data-no>Cancel</button>' +
+            '<button type="button" class="btn d" data-yes>Yes, log out</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(bg);
+
+      function close() {
+        bg.remove();
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      document.addEventListener('keydown', onKey);
+
+      bg.addEventListener('click', function (e) {
+        if (e.target === bg || e.target.hasAttribute('data-no')) close();
+        if (e.target.hasAttribute('data-yes')) {
+          close();
+          confirmed = true;                          // let the original logout run
+          document.getElementById('logoutBtn').click();
+          confirmed = false;
+        }
+      });
+      bg.querySelector('[data-no]').focus();
+    }
+
+    // capture phase: runs before the existing logout code, so we can stop it first
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('#logoutBtn');
+      if (!b || confirmed) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      ask();
+    }, true);
+  })();
+</script>
+</body>
+</html>

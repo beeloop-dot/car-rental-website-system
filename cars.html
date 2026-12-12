@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="cars.css">
+
+</head>
+<body class="vehicles-page aura-bg">
+
+    <div class="aura-layer-1"></div>
+    <div class="aura-layer-2"></div>
+    <div class="aura-layer-3"></div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">
+                <img src="logo.png" alt="Rent Ride logo">
+            </span>
+            <span class="brand-name">RENT<br><span>RIDE</span></span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a class="active" href="cars.html">Vehicles</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="auth">
+            <a class="clear-box signup" href="signup.html">Sign up</a>
+            <a class="clear-box login" href="login.html">Log in</a>
+        </div>
+    </header>
+
+    <!-- ONE container holds the radios, slider, arrows and dots -->
+    <div class="slider-container">
+
+        <input checked type="radio" name="slider" id="slide1">
+        <input type="radio" name="slider" id="slide2">
+        <input type="radio" name="slider" id="slide3">
+        <input type="radio" name="slider" id="slide4">
+        <input type="radio" name="slider" id="slide5">
+
+        <div class="slider-wrapper">
+            <div class="inner">
+                <article>
+                    <div class="info"><h3>Toyota VIOS</h3></div>
+                    <img src="cars/toyotavios.png" alt="Toyota Vios">
+                </article>
+
+                <article>
+                    <div class="info"><h3>Toyota FORTUNER</h3></div>
+                    <img src="cars/toyotafortuner.png" alt="Toyota Fortuner">
+                </article>
+
+                <article>
+                    <div class="info"><h3>Toyota HIACE</h3></div>
+                    <img src="cars/hiace.png" alt="Toyota HiAce">
+                </article>
+
+                <article>
+                    <div class="info"><h3>Ford RANGER</h3></div>
+                    <img src="cars/fordranger.png" alt="Ford Ranger">
+                </article>
+
+                <article>
+                    <div class="info"><h3>BMW 5 SERIES</h3></div>
+                    <img src="cars/bmw5.png" alt="BMW 5 Series">
+                </article>
+            </div>
+        </div>
+
+        <div class="slider-prev-next-control">
+            <label for="slide1"></label>
+            <label for="slide2"></label>
+            <label for="slide3"></label>
+            <label for="slide4"></label>
+            <label for="slide5"></label>
+        </div>
+
+        <!-- the 5 navigator dots, shown below the slider -->
+        <div class="slider-dot-control">
+            <label for="slide1"></label>
+            <label for="slide2"></label>
+            <label for="slide3"></label>
+            <label for="slide4"></label>
+            <label for="slide5"></label>
+        </div>
+    </div>
+
+    <div class="rentals">
+
+        <div class="top-row">
+
+        <section class="best-rent glass">
+            <h2>Best rent cars</h2>
+            <p class="best-sub">Our most booked vehicle in each category</p>
+            <div class="best-list">
+                <div class="best-item">
+                    <img src="cars/toyotavios.png" alt="Toyota Vios">
+                    <div class="best-text"><strong>Toyota Vios</strong><span>Sedan</span></div>
+                    <span class="best-price">₱2,000<small>/day</small></span>
+                </div>
+                <div class="best-item">
+                    <img src="cars/toyotafortuner.png" alt="Toyota Fortuner">
+                    <div class="best-text"><strong>Toyota Fortuner</strong><span>SUV</span></div>
+                    <span class="best-price">₱4,000<small>/day</small></span>
+                </div>
+                <div class="best-item">
+                    <img src="cars/hiace.png" alt="Toyota HiAce">
+                    <div class="best-text"><strong>Toyota HiAce</strong><span>Van</span></div>
+                    <span class="best-price">₱4,500<small>/day</small></span>
+                </div>
+                <div class="best-item">
+                    <img src="cars/fordranger.png" alt="Ford Ranger">
+                    <div class="best-text"><strong>Ford Ranger</strong><span>Pickup Truck</span></div>
+                    <span class="best-price">₱3,800<small>/day</small></span>
+                </div>
+                <div class="best-item">
+                    <img src="cars/bmw5.png" alt="BMW 5 Series">
+                    <div class="best-text"><strong>BMW 5 Series</strong><span>Luxury</span></div>
+                    <span class="best-price">₱8,500<small>/day</small></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH (beside Best rent cars) -->
+        <section class="search-car glass">
+            <h2>Search</h2>
+            <p class="best-sub">Find a car by its name</p>
+            <div class="search-row">
+                <input type="search" id="searchCar" name="searchCar" placeholder="Enter car name" autocomplete="off">
+                <button type="button" id="searchBtn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                </button>
+            </div>
+        </section>
+
+        </div><!-- /top-row -->
+
+        <!-- SEARCH RESULTS (appear on top of the car list) -->
+        <section class="search-results" id="searchResults" hidden>
+            <h2 class="rent-title">Search results</h2>
+            <p class="search-msg" id="searchMsg"></p>
+            <div class="rent-grid" id="searchGrid"></div>
+        </section>
+
+        <!-- ================= SEDAN ================= -->
+        <section class="rent-category" id="Sedan">
+            <h2 class="rent-title">Sedan</h2>
+            <div class="rent-grid">
+                <!-- data-car="vios" makes this card open the details popup -->
+                <article class="rent-card glass most-booked" data-car="vios" tabindex="0" role="button" aria-label="View Toyota Vios details">
+                    <div class="rent-img"><img src="cars/viossideangle.png" alt="Toyota Vios"></div>
+                    <span class="badge">⭐ Most booked</span>
+                    <div class="rent-info">
+                        <h3>Toyota Vios</h3>
+                        <p class="rent-price">₱2,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/hondacity.png" alt="Honda City"></div>
+                    <div class="rent-info">
+                        <h3>Honda City</h3>
+                        <p class="rent-price">₱2,300 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/almera.png" alt="Nissan Almera"></div>
+                    <div class="rent-info">
+                        <h3>Nissan Almera</h3>
+                        <p class="rent-price">₱2,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/mirage.png" alt="Mitsubishi Mirage G4"></div>
+                    <div class="rent-info">
+                        <h3>Mitsubishi Mirage G4</h3>
+                        <p class="rent-price">₱1,800 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/accent.png" alt="Hyundai Accent"></div>
+                    <div class="rent-info">
+                        <h3>Hyundai Accent</h3>
+                        <p class="rent-price">₱1,900 <small>/ day</small></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= SUV ================= -->
+        <section class="rent-category" id="SUV">
+            <h2 class="rent-title">SUV</h2>
+            <div class="rent-grid">
+                <article class="rent-card glass most-booked">
+                    <span class="badge">⭐ Most booked</span>
+                    <div class="rent-img"><img src="cars/fortuner.png" alt="Toyota Fortuner"></div>
+                    <div class="rent-info">
+                        <h3>Toyota Fortuner</h3>
+                        <p class="rent-price">₱4,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/montero.png" alt="Mitsubishi Montero Sport"></div>
+                    <div class="rent-info">
+                        <h3>Mitsubishi Montero Sport</h3>
+                        <p class="rent-price">₱3,800 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/everest.png" alt="Ford Everest"></div>
+                    <div class="rent-info">
+                        <h3>Ford Everest</h3>
+                        <p class="rent-price">₱4,200 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/mux.png" alt="Isuzu mu-X"></div>
+                    <div class="rent-info">
+                        <h3>Isuzu mu-X</h3>
+                        <p class="rent-price">₱3,800 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/terra.png" alt="Nissan Terra"></div>
+                    <div class="rent-info">
+                        <h3>Nissan Terra</h3>
+                        <p class="rent-price">₱3,800 <small>/ day</small></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= VAN ================= -->
+        <section class="rent-category" id="Van">
+            <h2 class="rent-title">Van</h2>
+            <div class="rent-grid">
+                <article class="rent-card glass most-booked">
+                    <span class="badge">⭐ Most booked</span>
+                    <div class="rent-img"><img src="cars/grandia.png" alt="Toyota HiAce"></div>
+                    <div class="rent-info">
+                        <h3>Toyota HiAce</h3>
+                        <p class="rent-price">₱4,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/urvan.png" alt="Nissan Urvan"></div>
+                    <div class="rent-info">
+                        <h3>Nissan Urvan</h3>
+                        <p class="rent-price">₱4,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/staria.png" alt="Hyundai Staria"></div>
+                    <div class="rent-info">
+                        <h3>Hyundai Staria</h3>
+                        <p class="rent-price">₱5,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/granvia.png" alt="Toyota Granvia"></div>
+                    <div class="rent-info">
+                        <h3>Toyota Granvia</h3>
+                        <p class="rent-price">₱5,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/foton.png" alt="Foton Traveller"></div>
+                    <div class="rent-info">
+                        <h3>Foton Traveller</h3>
+                        <p class="rent-price">₱3,800 <small>/ day</small></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= PICKUP TRUCK ================= -->
+        <section class="rent-category" id="PickUp">
+            <h2 class="rent-title">Pickup Truck</h2>
+            <div class="rent-grid">
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/hilux.png" alt="Toyota Hilux"></div>
+                    <div class="rent-info">
+                        <h3>Toyota Hilux</h3>
+                        <p class="rent-price">₱3,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass most-booked">
+                    <span class="badge">⭐ Most booked</span>
+                    <div class="rent-img"><img src="cars/ranger.png" alt="Ford Ranger"></div>
+                    <div class="rent-info">
+                        <h3>Ford Ranger</h3>
+                        <p class="rent-price">₱3,800 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/triton.png" alt="Mitsubishi Triton"></div>
+                    <div class="rent-info">
+                        <h3>Mitsubishi Triton</h3>
+                        <p class="rent-price">₱3,300 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/dmax.png" alt="Isuzu D-Max"></div>
+                    <div class="rent-info">
+                        <h3>Isuzu D-Max</h3>
+                        <p class="rent-price">₱3,300 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/navara.png" alt="Nissan Navara"></div>
+                    <div class="rent-info">
+                        <h3>Nissan Navara</h3>
+                        <p class="rent-price">₱3,500 <small>/ day</small></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= LUXURY ================= -->
+        <section class="rent-category" id="Luxury">
+            <h2 class="rent-title">Luxury Cars</h2>
+            <div class="rent-grid">
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/benz.png" alt="Mercedes-Benz E-Class"></div>
+                    <div class="rent-info">
+                        <h3>Mercedes-Benz E-Class</h3>
+                        <p class="rent-price">₱8,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass most-booked">
+                    <span class="badge">⭐ Most booked</span>
+                    <div class="rent-img"><img src="cars/bmw.png" alt="BMW 5 Series"></div>
+                    <div class="rent-info">
+                        <h3>BMW 5 Series</h3>
+                        <p class="rent-price">₱8,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/lexus.png" alt="Lexus ES"></div>
+                    <div class="rent-info">
+                        <h3>Lexus ES</h3>
+                        <p class="rent-price">₱7,500 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/gle.png" alt="Mercedes-Benz GLE"></div>
+                    <div class="rent-info">
+                        <h3>Mercedes-Benz GLE</h3>
+                        <p class="rent-price">₱10,000 <small>/ day</small></p>
+                    </div>
+                </article>
+                <article class="rent-card glass">
+                    <div class="rent-img"><img src="cars/x5.png" alt="BMW X5"></div>
+                    <div class="rent-info">
+                        <h3>BMW X5</h3>
+                        <p class="rent-price">₱10,000 <small>/ day</small></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+        <section class="contact-strip" id="contact">
+        <br>
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <p><b>Address:</b><span> Near CTU Main Campus, Cebu City</span></p>
+            <p><b>Phone:</b><span> +63 967 147 9795</span></p>
+            <p><b>Email:</b><span> indaejanellebaterbonia@gmail.com</span></p>
+            <p><b>Hours:</b><span> Daily, 7:00 AM to 9:00 PM</span></p>
+        </div>
+        <hr>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61596563860369">Send us a message</a>
+        </section>
+
+    </div>
+
+    <!-- ================= CAR DETAILS POPUP ================= -->
+    <div class="car-modal" id="carModal" aria-hidden="true">
+        <div class="car-modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+
+            <!-- LEFT: photo slider -->
+            <div class="modal-gallery">
+                <div class="slider">
+                    <div class="slides" id="modalSlides"></div>
+                    <button class="slide-btn prev" id="slidePrev" type="button" aria-label="Previous photo">&#8249;</button>
+                    <button class="slide-btn next" id="slideNext" type="button" aria-label="Next photo">&#8250;</button>
+                    <span class="slide-label" id="slideLabel"></span>
+                </div>
+                <div class="slide-thumbs" id="slideThumbs"></div>
+            </div>
+
+            <!-- RIGHT: details -->
+            <div class="modal-details">
+                <h2 id="modalTitle"></h2>
+                <ul class="detail-main" id="detailMain"></ul>
+                <div class="spec-grid" id="specGrid"></div>
+                <a class="btn modal-book" href="login.html">Book now</a>
+            </div>
+        </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="availability.js"></script>
+<script src="cars.js"></script>
+</body>
+</html>

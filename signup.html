@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up | Rent Ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <div class="backdrop">
+    <main class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+      <button type="button" class="close" id="closeBtn" aria-label="Close">&times;</button>
+
+      <h1 id="signupTitle">Sign Up</h1>
+      <p class="sub">Create your Rent Ride account.</p>
+
+      <!-- Step indicator -->
+      <ol class="stepper" id="stepper" aria-label="Sign up progress">
+        <li class="step-item active"><span class="dot">1</span><span class="step-label">Personal</span></li>
+        <li class="step-item"><span class="dot">2</span><span class="step-label">Contact</span></li>
+        <li class="step-item"><span class="dot">3</span><span class="step-label">Account</span></li>
+        <li class="step-item"><span class="dot">4</span><span class="step-label">License</span></li>
+      </ol>
+
+      <form id="signupForm" novalidate>
+
+        <!-- STEP 1 -->
+        <section class="step-section active">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Juan" autocomplete="given-name" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Dela Cruz" autocomplete="family-name" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+            <small class="error"></small>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-section">
+          <div class="field">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Street, Barangay, City" autocomplete="street-address" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" name="contact" placeholder="0917 123 4567" autocomplete="tel" inputmode="tel" required>
+            <small class="error"></small>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-section">
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+              <button type="button" class="toggle" data-target="password" aria-label="Show password">Show</button>
+            </div>
+            <div class="strength" id="strength"><span></span></div>
+            <p class="hint" id="strengthText">Use at least 8 characters with letters and numbers.</p>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="pw">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+              <button type="button" class="toggle" data-target="confirmPassword" aria-label="Show password">Show</button>
+            </div>
+            <small class="error"></small>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-section">
+          <div class="field">
+            <label for="license">Driver's License Number</label>
+            <input type="text" id="license" name="license" placeholder="N01-23-456789" required>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="photo">Photo of Driver's License</label>
+            <label class="upload" for="photo">
+              <span class="plus" id="plusIcon" aria-hidden="true">+</span>
+              <img id="preview" alt="" hidden>
+              <span id="uploadText">Click to upload (JPG or PNG, max 5MB)</span>
+            </label>
+            <input type="file" id="photo" name="photo" accept="image/png,image/jpeg" hidden>
+            <small class="error"></small>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <div class="actions">
+          <button type="button" class="btn btn-prev" id="prevBtn" hidden>Previous Step</button>
+          <button type="submit" class="btn btn-next" id="nextBtn">Next Step</button>
+        </div>
+
+        <p class="alt">Already have an account? <a href="login.html">Log in</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="signup.js"></script>
+</body>
+</html>

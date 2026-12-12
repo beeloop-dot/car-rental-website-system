@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="index.html">CEBU &amp;<br></a>
+    <div class="links">
+      <a href="userHome.html">Home</a>
+      <a href="userCars.html">Vehicles</a>
+      <a href="userReviews.html">Reviews</a>
+      <a href="userFaq.html">FAQ</a>
+      <a href="userAbout.html">About Us</a>
+      <a class="active" href="userContact.html">Contact Us</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p class="sub">Questions about a car, a package, or a booking? Send us a message or reach us directly.</p>
+    <span class="demo">Sample details: replace the phone and email with your own</span>
+
+    <div class="layout">
+      <section class="card info">
+        <h2>Get in touch</h2>
+        <p><strong>Address</strong>Near CTU Main Campus, Cebu City, Cebu, Philippines</p>
+        <p><strong>Phone</strong>+63 900 000 0000</p>
+        <p><strong>Email</strong>info@example.com</p>
+        <p><strong>Business hours</strong>Daily, 7:00 AM to 9:00 PM</p>
+        <div class="quick">
+          <a class="btn" href="tel:+639000000000">Call now</a>
+          <a class="btn outline" href="https://wa.me/639000000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Send a message</h2>
+        <form id="contactForm">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <input type="tel" name="phone" placeholder="Mobile number (optional)">
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <p id="contactStatus"></p>
+        </form>
+      </section>
+    </div>
+
+    <h2 class="section">Frequently asked questions</h2>
+    <details><summary>What do I need to rent a car?</summary>
+      <p>A valid driver's license for self-drive, a government-issued ID, and the security deposit. See How It Works for the full list.</p></details>
+    <details><summary>Can you deliver the car to my hotel or the airport?</summary>
+      <p>Yes. We deliver in Cebu City, Lapu-Lapu City, Mactan, Mandaue, Talisay, and Cordova. Delivery fees depend on the location.</p></details>
+    <details><summary>Can I rent a car with a driver?</summary>
+      <p>Yes. Choose the with-driver option when booking, or ask about our Tourist Package.</p></details>
+    <details><summary>How do I pay?</summary>
+      <p>We plan to accept GCash, Maya, bank transfer, cash, and cards. Ask us which options are available for your booking.</p></details>
+  </main>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = this;
+      var msgs = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+      msgs.unshift({
+        id: Date.now(),
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim(),
+        message: f.message.value.trim(),
+        read: false,
+        created_at: new Date().toLocaleString()
+      });
+      localStorage.setItem('contactMessages', JSON.stringify(msgs));
+      document.getElementById('contactStatus').textContent = 'Message sent! We will get back to you soon.';
+      f.reset();
+    });
+  </script>
+</body>
+</html>

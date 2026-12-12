@@ -1,0 +1,740 @@
+:root {
+    --bg: #0b0b0c;
+    --card-top: #1a2350;
+    --card: #15171d;
+    --ink: #ffffff;
+    --muted: #9aa0ad;
+    --blue: #1d3fbb;
+    --blue-bright: #4f7bff;
+    --blue-light: #7da2ff;
+    --border: rgba(255, 255, 255, 0.08);
+    --chip-border: #2b3040;
+    --star-off: #3a4052;
+    --radius: 28px;
+    --radius-sm: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+}
+
+main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 72px;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    text-align: center;
+    margin: 0 0 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 44px 0 16px;
+    font-weight: 600;
+}
+
+hr {
+    border: 0;
+    border-top: 2px solid #f0eded97;
+    width: 75%;
+    margin: 0 auto;
+}
+
+/* ========== HEADER / TOP BAR ========== */
+
+.reviews-page .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 18px 6vw;
+    border-bottom: 1px solid var(--border);
+}
+
+/* BRAND */
+
+.reviews-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.reviews-page .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--blue-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* clips the image into the circle */
+    flex-shrink: 0;
+    /* keeps it round when the menu is tight */
+    background: #fff;
+}
+
+.reviews-page .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* fills the circle without stretching */
+    display: block;
+}
+
+.reviews-page .brand-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1.1;
+}
+
+.reviews-page .brand-name span {
+    color: var(--blue-bright);
+}
+
+/* NAVIGATION MENU */
+
+.reviews-page .menu {
+    display: flex;
+    gap: 26px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-right: auto;
+}
+
+.reviews-page .menu a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.reviews-page .menu a:hover,
+.reviews-page .menu a.active {
+    color: var(--ink);
+}
+
+/* SIGN UP / LOG IN */
+
+.reviews-page .auth {
+    display: flex;
+    gap: 10px;
+}
+
+.reviews-page .clear-box {
+    border: 1px solid rgba(255, 255, 255, .6);
+    background: transparent;
+    color: #fff;
+    border-radius: 10px;
+    padding: 9px 22px;
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.reviews-page .clear-box:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+/* SIGN UP BUTTON */
+
+.reviews-page .clear-box.signup {
+    border-color: var(--blue);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.reviews-page .clear-box.signup:hover {
+    background: #f4f4f5;
+    border-color: #f4f4f5;
+    color: #0b0b0c;
+    box-shadow:
+        0 0 3px rgba(255, 255, 255, .6),
+        0 0 10px rgba(255, 255, 255, .5),
+        0 0 20px rgba(255, 255, 255, .3);
+    transform: translateY(-2px);
+}
+
+/* LOG IN BUTTON */
+
+.reviews-page .clear-box.login {
+    background: var(--blue);
+    border-color: var(--blue);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.reviews-page .clear-box.login:hover {
+    background: #204fead0;
+    border-color: #204fead0;
+    color: #f4f4f5;
+    box-shadow:
+        0 0 3px #1f4eea68,
+        0 0 10px #204fea68,
+        0 0 20px #204fea68;
+    transform: translateY(-2px);
+}
+
+/* ---------- RESPONSIVE HEADER ---------- */
+
+/* Tablet + phone: row 1 = logo (left) and buttons (right),
+   row 2 = the menu links in one swipeable line */
+@media (max-width: 900px) {
+    .reviews-page .topbar {
+        flex-wrap: wrap;
+        gap: 12px 14px;
+        padding: 14px 5vw 10px;
+    }
+
+    .reviews-page .brand {
+        order: 1;
+    }
+
+    .reviews-page .auth {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .reviews-page .menu {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        gap: 22px;
+        padding: 10px 0 4px;
+        border-top: 1px solid var(--border);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .reviews-page .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .reviews-page .menu a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 4px 0;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .reviews-page .topbar {
+        padding: 12px 16px 8px;
+        gap: 10px;
+    }
+
+    .reviews-page .brand {
+        gap: 8px;
+    }
+
+    .reviews-page .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .reviews-page .brand-name {
+        font-size: .9rem;
+    }
+
+    .reviews-page .auth {
+        gap: 6px;
+    }
+
+    .reviews-page .clear-box {
+        padding: 7px 14px;
+        font-size: .78rem;
+    }
+
+    .reviews-page .menu {
+        gap: 18px;
+        font-size: .85rem;
+    }
+}
+
+/* Very small phones: hide the brand text so the buttons always fit */
+@media (max-width: 380px) {
+    .reviews-page .brand-name {
+        display: none;
+    }
+
+    .reviews-page .clear-box {
+        padding: 7px 12px;
+        font-size: .72rem;
+    }
+}
+
+/* ========== PAGE CONTENT ========== */
+
+/* Dark cards with a faint blue glow at the top, like the vehicle cards */
+.summary,
+form,
+.review {
+    background: linear-gradient(180deg, rgba(29, 63, 187, 0.22) 0%, var(--card) 48%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* Stars */
+.stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.star {
+    width: 22px;
+    height: 22px;
+    fill: var(--star-off);
+}
+
+.star.on {
+    fill: var(--blue-bright);
+}
+
+/* Rating summary */
+.summary {
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.summary .score {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.summary .stars {
+    margin: 12px 0 6px;
+}
+
+.summary .star {
+    width: 30px;
+    height: 30px;
+}
+
+.summary .count {
+    color: var(--muted);
+}
+
+/* Form */
+form {
+    display: grid;
+    gap: 10px;
+    padding: 24px;
+}
+
+label,
+.lab {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--chip-border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6b7284;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue-bright);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--blue-bright);
+    outline-offset: 3px;
+}
+
+.pick {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.pick button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+    border-radius: 8px;
+}
+
+.pick .star {
+    width: 34px;
+    height: 34px;
+}
+
+.submit {
+    margin-top: 10px;
+    background: var(--blue);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #2548d6;
+}
+
+.err {
+    color: #ff8f9c;
+    font-size: 14px;
+    min-height: 20px;
+    margin: 0;
+}
+
+/* Filter chips */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chip {
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--chip-border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+
+.chip:hover {
+    border-color: var(--blue-bright);
+}
+
+.chip[aria-pressed="true"] {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+/* Review cards: avatar + name + stars, review box below */
+.review {
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--chip-border);
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.avatar svg {
+    width: 22px;
+    height: 22px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.name {
+    font-weight: 600;
+}
+
+.head .star {
+    width: 18px;
+    height: 18px;
+}
+
+.date {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.body {
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 24px 0;
+}
+
+.more {
+    display: block;
+    margin: 8px auto 0;
+    padding: 10px 24px;
+}
+
+.more[hidden] {
+    display: none;
+}
+
+/* ========== CONTACT (same design as the vehicles page) ========== */
+
+.contact-strip {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 100px;
+}
+
+/* beats the global h2 rule above, so the heading matches the vehicles page */
+.contact-strip h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.contact-info {
+    width: fit-content;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.contact-info p {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.contact-strip .btn {
+    margin: 10px auto;
+}
+
+/* "Send us a message" button (.btn was missing from this file) */
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 24px #1e40af8c;
+    transition: all 0.2s ease-out;
+}
+
+.btn:hover {
+    background: #3d6aff;
+    box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+}
+
+/* ========== MOBILE PAGE CONTENT ========== */
+
+@media (max-width: 600px) {
+    main {
+        padding: 28px 16px 48px;
+    }
+
+    h1 {
+        margin-bottom: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin: 32px 0 12px;
+    }
+
+    hr {
+        width: 90%;
+    }
+
+    .summary {
+        padding: 22px 16px;
+        border-radius: 22px;
+    }
+
+    .summary .score {
+        font-size: 48px;
+    }
+
+    .summary .star {
+        width: 26px;
+        height: 26px;
+    }
+
+    form {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    /* 16px stops iPhone Safari from zooming in when typing */
+    input,
+    textarea {
+        font-size: 16px;
+        padding: 11px 14px;
+    }
+
+    .pick .star {
+        width: 38px;
+        height: 38px;
+    }
+
+    .chips {
+        gap: 8px;
+    }
+
+    .chip {
+        font-size: 13px;
+        padding: 7px 14px;
+    }
+
+    .review {
+        padding: 14px;
+        border-radius: 22px;
+    }
+
+    .avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .head {
+        gap: 10px;
+    }
+
+    /* date drops to its own line instead of squeezing the stars */
+    .date {
+        margin-left: 0;
+        flex-basis: 100%;
+    }
+
+    .body {
+        padding: 12px 14px;
+        font-size: .92rem;
+    }
+
+    .contact-strip {
+        padding-bottom: 60px;
+    }
+
+    .contact-strip h2 {
+        font-size: 1.3rem;
+    }
+
+    .contact-info {
+        width: 100%;
+        font-size: .88rem;
+    }
+
+    .contact-info p {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+    }
+
+    .contact-info p span {
+        overflow-wrap: anywhere;
+    }
+
+    .btn {
+        font-size: 13px;
+        padding: 11px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes textSlideUp {
+    from { translate: 0 20px; }
+    to   { translate: 0 0; }
+}
+
+body {
+    animation: pageFadeIn 0.5s ease-in;
+}
+
+h1, h2, h3, p, li, .chip, .actions {
+    animation: textSlideUp 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, h1, h2, h3, p, li, .chip, .actions {
+        animation: none;
+    }
+}

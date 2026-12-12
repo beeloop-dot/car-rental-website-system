@@ -1,0 +1,875 @@
+:root {
+  --bg: #0a0a0a;
+  --tile: #17181b;
+  --tile-border: rgba(255, 255, 255, 0.07);
+  --text: #f4f4f4;
+  --muted: #9a9ca3;
+  --accent: #2145d6;
+  --accent-hover: #2d55f0;
+  --link: #5b86ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#top {
+  padding-bottom: 100px;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 2px solid #f0eded97;
+  width: 75%;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 94px;
+  padding: 0 clamp(20px, 6vw, 115px);
+  background: rgba(13, 13, 15, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--link);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* clips the image into the circle */
+  flex-shrink: 0;
+  /* keeps it round when the menu is tight */
+  background: #fff;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* fills the circle without stretching */
+  display: block;
+}
+
+.wordmark {
+  display: grid;
+  line-height: 1.05;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.wordmark b:last-child {
+  color: var(--link);
+}
+
+#mainNav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: 12px;
+}
+
+.links a {
+  font-size: 17px;
+  font-weight: 500;
+  color: #c5c8d1;
+  transition: color .15s;
+}
+
+.links a:hover {
+  color: #fff;
+}
+
+.links a.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-outline,
+.btn-fill {
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  transition: filter .15s, background .15s, transform .1s;
+}
+
+.btn-outline {
+  color: #fff;
+  background: #0b0b0d;
+  border: 1px solid rgba(91, 134, 255, 0.55);
+}
+
+.btn-outline:hover {
+  background: rgba(91, 134, 255, 0.15);
+}
+
+.btn-fill {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-fill:hover {
+  background: var(--accent-hover);
+}
+
+.btn-outline:active,
+.btn-fill:active {
+  transform: translateY(1px);
+}
+
+/* Hamburger is no longer used: links stay visible on every screen size */
+.menu-btn {
+  display: none !important;
+}
+
+/* ===== Layout ===== */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px clamp(20px, 6vw, 115px) 40px;
+}
+
+.hero {
+  padding: clamp(56px, 9vw, 110px) 20px clamp(56px, 8vw, 96px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 75% at 50% 45%, rgba(24, 38, 170, 0.85) 0%, rgba(14, 22, 100, 0.55) 40%, transparent 72%),
+    #0a0a0c;
+}
+
+.chip {
+  display: inline-block;
+  padding: 9px 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--link);
+  border: 1px solid rgba(91, 134, 255, 0.55);
+  border-radius: 999px;
+}
+
+.hero h1 {
+  margin-top: 28px;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: clamp(16px, 2vw, 21px);
+  color: var(--muted);
+}
+
+section {
+  margin-top: 56px;
+}
+
+section.hero {
+  margin-top: 0;
+}
+
+.wrap>section:first-child {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+section>p {
+  max-width: 70ch;
+  font-size: 17px;
+}
+
+section>p+p {
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tile {
+  padding: 30px 30px 32px;
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: 26px;
+  transition: transform .2s, border-color .2s;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(91, 134, 255, 0.45);
+}
+
+.tile p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 22px;
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: 20px;
+}
+
+.steps span {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.steps h3 {
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+
+.steps p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.cta {
+  padding: 40px 32px;
+  text-align: center;
+  background: linear-gradient(180deg, #1b2350, #141828);
+  border: 1px solid rgba(91, 134, 255, 0.3);
+  border-radius: 28px;
+}
+
+.cta p {
+  color: #c9cbd3;
+  margin: 0 auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  padding: 13px 28px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 14px;
+  transition: filter .15s, transform .1s;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(33, 69, 214, 0.45);
+}
+
+.btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.foot {
+  padding: 28px 20px 36px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+a:focus-visible {
+  outline: 3px solid rgba(91, 134, 255, 0.7);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ===== Scroll reveal ===== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1100px) {
+  .grid.four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Header: logo + buttons on row 1, links always visible on row 2 */
+  .topbar {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: 10px clamp(14px, 4vw, 40px) 0;
+    gap: 8px 12px;
+  }
+
+  /* lets the nav's children (links + auth) join the topbar layout */
+  #mainNav {
+    display: contents;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .auth {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .links {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 6px 0 10px;
+    gap: 18px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .links a {
+    flex: none;
+    padding: 6px 2px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .btn-outline,
+  .btn-fill {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 600px) {
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wordmark {
+    font-size: 15px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .links {
+    gap: 14px;
+  }
+
+  .links a {
+    font-size: 13.5px;
+  }
+
+  .btn-outline,
+  .btn-fill {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 48px 16px 52px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .grid.four {
+    grid-template-columns: 1fr;
+  }
+
+  .wrap {
+    padding: 36px 16px 24px;
+  }
+
+  section {
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  section>p {
+    font-size: 15px;
+  }
+
+  .tile {
+    padding: 24px;
+  }
+
+  .tile p {
+    font-size: 14.5px;
+  }
+
+  .steps li {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .steps span {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .steps h3 {
+    font-size: 15.5px;
+  }
+
+  .steps p {
+    font-size: 13.5px;
+  }
+
+  .cta {
+    padding: 28px 18px;
+    border-radius: 22px;
+  }
+
+  .btn {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  #top {
+    padding-bottom: 60px;
+  }
+}
+
+/* ===== Very small phones ===== */
+@media (max-width: 360px) {
+  .auth {
+    display: none;
+  }
+
+  /* keep only logo + links */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tile {
+    transition: none;
+  }
+}
+/* COntact*/
+.contact-strip {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-info {
+    width: fit-content;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.contact-info p {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.contact-strip .btn {
+    margin: 10px auto;
+}
+
+/* =====================================================
+  HEADER NAV ALWAYS VISIBLE (hardened)
+  Uses higher specificity + !important so it beats any older
+  mobile-menu rules (e.g. a #mainNav { display:none } left in
+  style.css, which loads after about.css)
+   ===================================================== */
+header.topbar .menu-btn {
+  display: none !important;
+}
+
+@media (max-width: 1100px) {
+  header.topbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    min-height: 0 !important;
+    padding: 10px clamp(14px, 4vw, 40px) 0 !important;
+    gap: 8px 12px !important;
+  }
+
+  /* nav's children (links + auth) join the topbar layout */
+  header.topbar #mainNav {
+    display: contents !important;
+    position: static !important;
+  }
+
+  header.topbar .brand {
+    order: 1;
+  }
+
+  header.topbar .auth {
+    display: flex !important;
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  /* Home / Vehicles / Reviews / FAQ / About / Contact: own row, always visible */
+  header.topbar .links {
+    display: flex !important;
+    order: 3;
+    width: 100%;
+    margin: 0 !important;
+    padding: 6px 0 10px !important;
+    gap: 18px;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  header.topbar .links::-webkit-scrollbar {
+    display: none;
+  }
+
+  header.topbar .links a {
+    flex: none;
+    padding: 6px 2px !important;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  header.topbar .links {
+    gap: 14px;
+  }
+
+  header.topbar .links a {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  header.topbar .auth {
+    display: none !important;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes textSlideUp {
+  from {
+    translate: 0 20px;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+body {
+  animation: pageFadeIn 0.5s ease-in;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+.chip,
+.actions {
+  animation: textSlideUp 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  .chip,
+  .actions {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   CONTACT: same design as the vehicles page (cars.html)
+   ===================================================== */
+
+/* the gap above the line matches the vehicles page */
+#top {
+    padding-bottom: 5px;
+}
+
+/* same width and spacing as the .rentals box on the vehicles page */
+.contact-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+}
+
+.contact-wrap hr {
+    border: 0;
+    border-top: 2px solid #f0eded97;
+    width: 75%;
+    margin: 0 auto;
+}
+
+.contact-wrap .contact-strip {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-wrap .contact-strip h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: normal;
+    margin: 0;
+}
+
+.contact-wrap .contact-info {
+    width: fit-content;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.contact-wrap .contact-info p {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+/* "Send us a message" button: same glowing blue pill as the vehicles page */
+.contact-wrap .contact-strip .btn {
+    display: inline-block;
+    margin: 10px auto;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: #1e40af;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 0 24px #1e40af8c;
+    filter: none;
+    transform: none;
+    transition: 0.2s ease;
+}
+
+.contact-wrap .contact-strip .btn:hover {
+    color: #fff;
+    background: #3d6aff;
+    box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+    filter: none;
+    transition: all 0.2s ease-out;
+}
+
+.contact-wrap .contact-strip .btn:active {
+    transform: none;
+}
+
+@media (max-width: 900px) {
+    .contact-wrap {
+        padding: 0 20px 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    #top {
+        padding-bottom: 11px;
+    }
+
+    .contact-wrap {
+        padding: 0 14px 50px;
+    }
+
+    .contact-wrap hr {
+        width: 90%;
+    }
+
+    .contact-wrap .contact-strip h2 {
+        font-size: 1.3rem;
+    }
+
+    .contact-wrap .contact-info {
+        width: 100%;
+        padding: 0 6px;
+        font-size: .88rem;
+    }
+
+    .contact-wrap .contact-info p {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+        margin: 10px 0;
+    }
+
+    .contact-wrap .contact-info p span {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-wrap .contact-strip .btn {
+        font-size: 13px;
+        padding: 11px 22px;
+    }
+}

@@ -1,0 +1,1043 @@
+/* ========== Log in / Sign up (login.html, signup.html) ==========
+   Extra styles only. Uses the colours and header from style.css; nothing in style.css was changed. */
+
+.auth-wrap {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: calc(100vh - 81px);
+}
+
+/* left brand panel: same look as the home hero */
+.auth-art {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  border-right: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, rgba(11, 11, 12, .92) 30%, rgba(11, 11, 12, .25) 100%),
+    url("images/hero-car.jpg") center / cover no-repeat,
+    radial-gradient(circle at 80% 40%, #26262a, var(--bg) 60%);
+}
+
+.auth-art::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  bottom: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30, 64, 175, .45), transparent 70%);
+  pointer-events: none;
+}
+
+.auth-art>* {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  align-self: flex-start;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--blue-light);
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.auth-art h1 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.1;
+  max-width: 14ch;
+}
+
+.auth-art .lead {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: .95rem;
+}
+
+.points li::before {
+  content: "\2713";
+  color: var(--blue-light);
+  margin-right: 10px;
+  font-weight: 700;
+}
+
+/* right form panel */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 6vw;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 34px 32px;
+  animation: auth-rise .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.auth-card h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.auth-card .lead {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 6px 0 4px;
+}
+
+/* fields */
+.field {
+  display: block;
+  margin-top: 16px;
+}
+
+.field>label,
+.role-pick>legend {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"] {
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: .92rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field input::placeholder {
+  color: #6b6b73;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(125, 162, 255, .2);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px #1b1b1d inset;
+  caret-color: var(--text);
+}
+
+.err {
+  color: var(--bad);
+  font-size: .78rem;
+  margin-top: 6px;
+}
+
+.err:empty {
+  display: none;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-top: 6px;
+}
+
+.pw {
+  position: relative;
+}
+
+.pw input {
+  padding-right: 68px !important;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--blue-light);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pw-toggle:hover {
+  background: rgba(125, 162, 255, .12);
+}
+
+.meter {
+  height: 6px;
+  border-radius: 99px;
+  background: #2a2a2e;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition: width .3s, background .3s;
+}
+
+/* role picker (styled like the filter chips on the Vehicles page) */
+.role-pick {
+  border: none;
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.role-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.role {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.role input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.role-box {
+  display: block;
+  height: 100%;
+  background: #20232c;
+  color: #ccc;
+  border: 1px solid #343845;
+  border-radius: 14px;
+  padding: 11px 12px;
+  text-align: center;
+  transition: border-color .2s, background .2s, color .2s, transform .2s;
+}
+
+.role-box b {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.role-box small {
+  display: block;
+  font-size: .7rem;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.role:hover .role-box {
+  border-color: var(--blue-light);
+  color: #fff;
+}
+
+.role input:checked+.role-box {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.role input:checked+.role-box small {
+  color: rgba(255, 255, 255, .8);
+}
+
+.role input:focus-visible+.role-box {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 3px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+
+.msg {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: .85rem;
+}
+
+.msg.show {
+  display: block;
+}
+
+.msg.bad {
+  color: var(--bad);
+  border-color: rgba(248, 113, 113, .4);
+  background: rgba(248, 113, 113, .08);
+}
+
+.msg.ok {
+  color: var(--ok);
+  border-color: rgba(74, 222, 128, .4);
+  background: rgba(74, 222, 128, .08);
+}
+
+.btn.block {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px 26px;
+  text-align: center;
+}
+
+.btn[disabled] {
+  opacity: .6;
+  cursor: wait;
+}
+
+.btn.outline.block {
+  margin-top: 12px;
+  box-shadow: none;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.switch a {
+  color: var(--blue-light);
+  font-weight: 600;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+.signed-in {
+  text-align: center;
+  padding: 6px 0 0;
+}
+
+.signed-in .who {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: .8rem;
+  color: var(--blue-light);
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.demo-box {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.demo-box p {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-bottom: 10px;
+}
+
+.demo-box div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini {
+  background: #20232c;
+  color: #ccc;
+  border: 1px solid #343845;
+  border-radius: 25px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.mini:hover {
+  border-color: var(--blue-light);
+  color: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width:900px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .auth-art {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 32px 5vw 48px;
+  }
+}
+
+@media (max-width:520px) {
+  .auth-card {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+
+  .role-box {
+    padding: 10px 4px;
+  }
+
+  .role-box b {
+    font-size: .76rem;
+  }
+
+  .role-row.stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card {
+    animation: none;
+  }
+
+  .role-box,
+  .meter i,
+  .field input {
+    transition: none;
+  }
+}
+
+
+/* ========== Login page only: centered glass panel over a drifting-car photo ==========
+   Scoped with .login-page so signup.html keeps its current two-column layout. */
+
+.login-page .auth-wrap {
+  position: relative;
+  display: block;
+  min-height: calc(100vh - 81px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* background: photo slowly zooms in, so the car feels like it is coming from far to near */
+.drift-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, #26262a, #0b0b0c 70%);
+}
+
+.drift-photo {
+  position: absolute;
+  inset: 0;
+  background:
+    url("images/login-drift.jpg") center 60% / cover no-repeat,
+    url("images/hero-car.jpg") center / cover no-repeat;
+  transform-origin: 50% 62%;
+  animation: drift-approach 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* dark vignette so the photo stays moody and the panel stands out */
+.drift-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(11, 11, 12, .15) 0%, rgba(11, 11, 12, .7) 100%),
+    linear-gradient(180deg, rgba(11, 11, 12, .45), rgba(11, 11, 12, .25) 40%, rgba(11, 11, 12, .7));
+}
+
+@keyframes drift-approach {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.22);
+  }
+}
+
+/* centered panel */
+.login-page .auth-panel {
+  min-height: calc(100vh - 81px);
+  padding: 40px 5vw;
+}
+
+/* glassmorphism (your code; the unfinished rgba(255,255,255,0.  values in ::before/::after are completed) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0px 0px rgba(255, 255, 255, 0);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent, rgba(255, 255, 255, 0.3));
+}
+
+/* the card is wider than the 240x360 sample, and a dark tint keeps text readable over any photo */
+.login-page .auth-card {
+  max-width: 440px;
+  width: 100%;
+  height: auto;
+  background: rgba(12, 14, 20, .42);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(255, 255, 255, .1);
+}
+
+/* text legibility inside the glass */
+.login-page .auth-card h2,
+.login-page .auth-card label,
+.login-page .auth-card legend,
+.login-page .auth-card p {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+}
+
+.login-page .auth-card .lead,
+.login-page .row,
+.login-page .switch,
+.login-page .demo-box p {
+  color: rgba(255, 255, 255, .85);
+}
+
+.login-page .switch a,
+.login-page .pw-toggle {
+  color: #a9c1ff;
+  text-shadow: none;
+}
+
+.login-page .err {
+  color: #ff9d9d;
+}
+
+.login-page .field input[type="email"],
+.login-page .field input[type="password"] {
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.login-page .field input::placeholder {
+  color: rgba(255, 255, 255, .55);
+}
+
+.login-page .field input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px rgba(20, 22, 30, .9) inset;
+}
+
+.login-page .role-box {
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .3);
+}
+
+.login-page .role input:checked+.role-box {
+  background: var(--blue);
+  border-color: #a9c1ff;
+}
+
+.login-page .mini {
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .3);
+}
+
+.login-page .demo-box {
+  border-top-color: rgba(255, 255, 255, .25);
+}
+
+.login-page .msg.bad {
+  background: rgba(60, 10, 10, .6);
+  color: #ffb4b4;
+}
+
+.login-page .msg.ok {
+  background: rgba(8, 50, 25, .6);
+  color: #8af0b0;
+}
+
+@media (max-width:900px) {
+  .login-page .auth-wrap {
+    min-height: calc(100vh - 70px);
+  }
+
+  .login-page .auth-panel {
+    padding: 28px 5vw 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-photo {
+    animation: none;
+  }
+}
+
+/* video background: fills the screen above the photo fallback; hidden if it fails to load */
+.drift-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-video {
+    display: none;
+  }
+}
+
+/* login page: no header, full-screen background + panel, exit button top right */
+.login-page .auth-wrap {
+  min-height: 100vh;
+}
+
+.login-page .auth-panel {
+  min-height: 100vh;
+}
+
+.exit-btn {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: rgba(12, 14, 20, .45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background .2s, transform .2s;
+}
+
+.exit-btn:hover {
+  background: rgba(255, 255, 255, .2);
+  transform: scale(1.08);
+}
+
+@media (max-width:900px) {
+
+  .login-page .auth-wrap,
+  .login-page .auth-panel {
+    min-height: 100vh;
+  }
+}
+
+/* exit button now lives inside the glass panel, top right corner */
+.login-page .auth-card .exit-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.6rem;
+  z-index: 2;
+  text-shadow: none;
+}
+
+
+/* ========== Login panel refresh: glass + blue / white / gray type ========== */
+.login-page .auth-card {
+  max-width: 420px;
+  padding: 36px 32px 30px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 45%, rgba(12, 16, 30, .38));
+  border: 1px solid rgba(255, 255, 255, .28);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(255, 255, 255, .1);
+}
+
+/* type: white heading, gray supporting text, blue accents */
+.login-page .auth-card h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+
+.login-page .auth-card .lead {
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 400;
+  color: #c3c9d6;
+  margin: 6px 0 6px;
+}
+
+.login-page .field>label,
+.login-page .role-pick>legend {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #aeb6c6;
+  text-shadow: none;
+  margin-bottom: 7px;
+}
+
+.login-page .role-pick>legend {
+  text-align: center;
+  width: 100%;
+}
+
+/* inputs */
+.login-page .field input[type="email"],
+.login-page .field input[type="password"] {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .25);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: .92rem;
+}
+
+.login-page .field input::placeholder {
+  color: rgba(255, 255, 255, .45);
+}
+
+.login-page .field input:focus {
+  border-color: #7da2ff;
+  background: rgba(125, 162, 255, .12);
+  box-shadow: 0 0 0 3px rgba(125, 162, 255, .25);
+}
+
+/* role chips */
+.login-page .role-box {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #d5dae5;
+  border-radius: 12px;
+}
+
+.login-page .role-box b {
+  font-size: .8rem;
+  font-weight: 500;
+}
+
+.login-page .role:hover .role-box {
+  border-color: #7da2ff;
+  color: #fff;
+}
+
+.login-page .role input:checked+.role-box {
+  background: linear-gradient(180deg, #2f56d4, #1e40af);
+  border-color: #7da2ff;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(30, 64, 175, .55);
+}
+
+/* links, small text, button */
+.login-page .row,
+.login-page .check {
+  color: #c3c9d6;
+  font-size: .82rem;
+  text-shadow: none;
+}
+
+.login-page .switch {
+  color: #c3c9d6;
+  text-shadow: none;
+}
+
+.login-page .switch a {
+  color: #9db9ff;
+}
+
+.login-page .btn.block {
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, .55);
+}
+
+.login-page .demo-box p {
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #aeb6c6;
+  text-shadow: none;
+}
+
+.login-page .mini {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .22);
+  color: #d5dae5;
+}
+
+.login-page .mini:hover {
+  border-color: #7da2ff;
+  color: #fff;
+}
+
+/* small exit button inside the panel */
+.login-page .auth-card .exit-btn {
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: #e6eaf2;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.login-page .auth-card .exit-btn:hover {
+  background: rgba(125, 162, 255, .35);
+  border-color: #7da2ff;
+  transform: none;
+}
+
+
+/* ========== Standalone base for the login page ==========
+   Works even if style.css is missing or not loading (keep style.css in the same folder as login.html anyway). */
+.login-page {
+  --bg: #0b0b0c;
+  --panel: #1b1b1d;
+  --text: #f4f4f5;
+  --muted: #9a9aa1;
+  --blue: #1e40af;
+  --blue-light: #7da2ff;
+  --line: #3a3a3e;
+  --ok: #4ade80;
+  --bad: #f87171;
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: #0b0b0c;
+  color: #f4f4f5;
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
+}
+
+.login-page h2,
+.login-page p,
+.login-page ul,
+.login-page fieldset {
+  margin: 0;
+}
+
+.login-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.login-page button,
+.login-page input {
+  font-family: inherit;
+}
+
+.login-page .btn {
+  display: inline-block;
+  background: #1e40af;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.login-page .btn:hover {
+  filter: brightness(1.1);
+}
+
+.login-page .btn.outline {
+  background: transparent;
+  border: 1px solid #7da2ff;
+}
+
+.login-page .role-pick {
+  border: none;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.login-page .role-pick>legend {
+  padding: 0;
+}
+
+/* compact so the whole panel fits on one screen */
+.login-page .auth-panel {
+  padding: 20px 5vw;
+}
+
+.login-page .auth-card {
+  padding: 28px 28px 22px;
+}
+
+.login-page .field {
+  margin-top: 12px;
+}
+
+.login-page .role-pick {
+  margin-top: 14px;
+}
+
+.login-page .role-box {
+  padding: 10px 6px;
+}
+
+.login-page .row {
+  margin-top: 12px;
+}
+
+.login-page .btn.block {
+  margin-top: 16px;
+  padding: 12px 20px;
+}
+
+.login-page .switch {
+  margin-top: 14px;
+}
+
+.login-page .demo-box {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.login-page .auth-card .exit-btn {
+  padding: 0;
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-height:820px) {
+  .login-page .auth-card h2 {
+    font-size: 1.6rem;
+  }
+
+  .login-page .auth-card .lead {
+    margin: 4px 0 2px;
+  }
+
+  .login-page .auth-card {
+    padding: 22px 26px 18px;
+  }
+}
